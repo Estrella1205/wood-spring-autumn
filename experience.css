@@ -1,0 +1,73 @@
+body,button,#bodyText,#hint,nav button{font-family:KaiTi,STKaiti,serif}
+h1,h2,#titleText,#seasons button,#keys button,#club button,#studio button{font-family:STXingkai,KaiTi,serif}
+#seasons{position:fixed;top:4.6vh;left:50%;transform:translateX(-50%);display:flex;gap:1vw}
+#seasons button{font-size:1.9vw;border-radius:50%;width:3vw;height:3vw;padding:0;letter-spacing:0;border:1px solid #f7d09257;color:#e2d1ae}
+#seasons button.on{color:#fff0ca;background:#993e26;border-color:#ffce7e;box-shadow:0 0 15px #ed984950}
+#seasons button:last-child{border-radius:3vw;width:auto;padding:0 1vw;font-size:1.4vw}
+.overview #seasons,.opening #seasons,.opening nav,.studying nav,.studying #seasons,body:has(#veil:not([hidden])) #seasons{display:none}
+#skip{position:fixed;bottom:6%;left:50%;transform:translateX(-50%);color:#ffdb95;border-bottom:1px solid #ddb78370}
+body:not(.opening) #skip{display:none}
+nav{gap:.36vw}nav button{font-size:1.22vw;padding:.54em .74em}
+#coupletBtn{background:#8e3427bd;border-color:#efae6f;color:#ffedc8}
+#club,#studio{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 46%,#11425eed,#030916fa 75%);z-index:5;text-align:center;overflow:hidden}
+#studio{z-index:6;display:grid;place-items:center;background:radial-gradient(ellipse,#214c4bfa,#02101afb)}
+#club h1{margin:6vh 0 0;font-size:3.3vw;color:#f4dfac;font-weight:400}
+#club h3{color:#eed4a1;letter-spacing:.11em;font-weight:400;margin:2.6vh 0}
+#club button,#studio button,#startTrace{border:1px solid #d9bd846e;border-radius:2em;padding:.5em 1em;font-size:1.45vw;background:linear-gradient(#c7e9ff1a,#39719518)}
+#club .home,#club .back,#studio .home{position:absolute;top:5%;right:4%;z-index:3}
+#club .back{left:4%;right:auto}
+.shelf,.lesson,.scrolls{display:flex;align-items:center;justify-content:center;gap:5vw}
+.shelf{height:73vh}
+#club .shelf button{padding:0;border:0;background:none;transition:transform .32s}
+#club .shelf button:hover{transform:translateY(-1.3vw)}
+#club small{color:#edd29e;display:block;margin-top:4vh;font:1.35vw KaiTi}
+.paper,.strip{height:52vh;width:16vw;display:flex;align-items:center;justify-content:center;gap:.9vw;flex-direction:row-reverse;position:relative;background:linear-gradient(90deg,#c4bcab,#fff7de 14%,#f1e9d1 73%,#c7bca0);color:#102933;box-shadow:0 0 3vw #a0ebff24,inset 0 0 0 .5vw #ffffff22;outline:1px solid #90784d70;outline-offset:-.7vw}
+.paper:before,.paper:after,.strip:before,.strip:after{content:'';position:absolute;top:-.5vw;left:-8%;width:116%;height:1.1vw;background:linear-gradient(#978364,#fbebbe 39%,#927d53);border-radius:1vw;box-shadow:0 3px 8px #08202d88}
+.paper:after,.strip:after{top:auto;bottom:-.5vw}
+.paper span{writing-mode:vertical-rl;font:4.15vw LiSu,STLiti,KaiTi;letter-spacing:1.2vw}
+.lesson{height:98vh;gap:10vw}
+.lesson>div:last-child{width:43vw;text-align:left;font-size:1.55vw;line-height:1.75;color:#faecd4}
+.lesson h2{font-size:3.2vw}.lesson .gold{margin-top:4vh;color:#ffdc89}
+.scrolls{height:68vh;gap:3vw}
+.strip{width:8vw;flex-direction:column;gap:1.1vh}
+.strip label{position:absolute;top:-6vh;color:#edd298}
+.strip div{font:3.7vw LiSu,STLiti,KaiTi;color:#74654a63;border-bottom:1px dashed #71572745}
+.strip .sealed{color:#1b292b;animation:seal .5s}
+@keyframes seal{from{transform:scale(2);color:#a03722}to{transform:none}}
+.dial{position:absolute;top:27vh;width:26vw;height:26vw}
+.west{left:3.4vw}.east{right:3.4vw}
+.wheel{position:absolute;inset:0;border:1px solid #f4d394;border-radius:50%;background:radial-gradient(circle,#112a3e 43%,#295570 44%,#19384b 46%,#405f72 66%,#769997 67%,#11354d 69%);box-shadow:0 0 2vw #7dbfe455,inset 0 0 1vw #c3efff55;cursor:grab}
+.wheel span{position:absolute;transform:translate(-50%,-50%);font:2.6vw LiSu,STLiti,KaiTi;padding:.3vw}
+.wheel .lit{color:#ffe199;text-shadow:0 0 1vw #ef9b20;border:1px solid #edc677;border-radius:50%}
+#club .pick{position:absolute;left:39%;top:32%;width:22%;padding:0;letter-spacing:0;font:4vw LiSu,STLiti,KaiTi;z-index:4;cursor:grab;background:#87372d}
+#club .dial small{position:absolute;top:58%;width:100%;margin:0;pointer-events:none}
+#club #again{position:absolute;bottom:3vh;left:44%;width:12%}
+#club:before,#club:after{content:'';position:absolute;pointer-events:none;left:-2%;bottom:0;width:31vw;height:12vw;background:url(cloud.svg) center/contain no-repeat;opacity:.26}
+#club:after{left:auto;right:-2%;transform:scaleX(-1)}
+.spark{position:fixed;width:6px;height:6px;border-radius:50%;background:#fff1a4;box-shadow:0 0 10px #ff9d00;z-index:14;pointer-events:none}
+#sheet{position:relative;width:60vh;height:60vh;background:linear-gradient(transparent 49.9%,#97382655 50%,transparent 50.2%),linear-gradient(90deg,transparent 49.9%,#97382655 50%,transparent 50.2%),#efdfbd;outline:1px solid #c3965d;outline-offset:6px}
+#sheet canvas{position:absolute;inset:0;width:100%;height:100%}
+#stencil{filter:brightness(.06);opacity:.32;pointer-events:none}
+#pad{cursor:crosshair}
+#studio h2{font-size:2.4vw;margin-bottom:3vh}
+#brushTip{margin:2.7vh 0;color:#f8deb0}
+#studio button{margin:0 .4vw}
+#studio button:disabled{opacity:.42}
+#studio #finish{background:#a33c28}
+.collide{position:absolute;font:19vw LiSu,STLiti,KaiTi;color:#ffdf90;pointer-events:none;text-shadow:0 0 2vw #f5a633}
+#startTrace{font:1.12vw KaiTi;color:#ffdb91;padding:.32em .52em}
+#hint{font-size:.99vw}
+.dragWord{position:fixed;z-index:13;pointer-events:none;transform:translate(-50%,-50%);font:5vw LiSu,STLiti;color:#ffe7a1;text-shadow:0 0 12px #ffa838,0 2px 10px #000}
+#club .pick{font-family:LiSu,STLiti,KaiTi;line-height:1.36}
+.wheel:before,.wheel:after{content:'';position:absolute;inset:3%;border:1px solid #f3e2b375;border-radius:50%;pointer-events:none}
+.wheel:after{inset:21%;border:3px double #dcc697a8;background:url(cloud.svg) center 84%/59% auto no-repeat;opacity:.65}
+.wheel .lit{background:#8b531b68;cursor:grab}
+#club .dial small{background:#0d273f;padding:.2em 0;width:48%;left:26%;border-radius:2em}
+#club .shelf .paper:after,.strip:after{box-shadow:0 .5vw 1vw #0008}
+#club h1:before,#club h1:after{content:'';display:inline-block;width:8vw;height:2vw;background:url(cloud.svg) center/contain no-repeat;margin:0 2vw}
+#club h1:after{transform:scaleX(-1)}
+#club:has(.shelf) .back{display:none}
+#keys button{font-family:LiSu,STLiti,KaiTi}
+#notice{top:auto;bottom:12%;z-index:2}
+#seasons button.on{background:var(--tone);transition:background 1s}
+#seasons:after{content:attr(data-poem);position:absolute;top:112%;width:100%;text-align:center;color:#ffebc8;font:1.25vw KaiTi;letter-spacing:.58em;text-shadow:0 1px 6px black;pointer-events:none}

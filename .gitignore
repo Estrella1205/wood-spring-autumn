@@ -1,0 +1,15 @@
+node_modules/
+*.zip
+*.xlsx
+*.docx
+*.pptx
+*.pdf
+*.toe
+*.wav
+*.mp4
+*.webp
+*.jpg
+*.png
+*.log
+.env*
+.vscode/

@@ -1,0 +1,58 @@
+/* 观墨 · 云窗 */
+#veil{
+ background:radial-gradient(ellipse at 48% 50%,#0821270d,#020c144d 72%,#01080ec2);
+ backdrop-filter:blur(2.5px);-webkit-backdrop-filter:blur(2.5px)
+}
+body:has(#veil:not([hidden])) nav{visibility:hidden}
+#veil article{
+ --curve: 17% 5% 15% 6% / 22% 12% 24% 10%;
+ width:76vw;padding:3.15vw 5.6vw 3.3vw 4.5vw;
+ border-radius:var(--curve);border:1px solid #efe5bd57;
+ background:radial-gradient(ellipse at 12% 8%,#c2e2dc50,transparent 42%),
+ radial-gradient(ellipse at 92% 97%,#90bab340,transparent 42%),
+ linear-gradient(128deg,#35646777,#0a292ebe 47%,#09242abe);
+ backdrop-filter:blur(24px) saturate(130%);-webkit-backdrop-filter:blur(24px) saturate(130%);
+ box-shadow:inset 0 1px 2px #fff6d954,inset 0 0 5vw #c0f7e81c,0 2vw 6vw #0008;
+ display:grid;grid-template-columns:24vw minmax(0,1fr);gap:3.2vw;
+ isolation:isolate;animation:mistIn .48s ease-out both
+}
+@keyframes mistIn{from{opacity:0;transform:translateY(.8vw) scale(.988)}to{opacity:1;transform:none}}
+#veil article:before,#veil article:after{content:"";position:absolute;pointer-events:none}
+#veil article:before{
+ inset:-.48vw .55vw .53vw -.42vw;border-radius:19% 7% 17% 5% / 26% 10% 24% 12%;
+ border:1px solid #e7cf9466;mask-image:linear-gradient(135deg,black 8%,transparent 35%,transparent 70%,black 95%);
+ -webkit-mask-image:linear-gradient(135deg,black 8%,transparent 35%,transparent 70%,black 95%)
+}
+#veil article:after{
+ inset:0;z-index:-1;border-radius:inherit;
+ background:radial-gradient(ellipse at 15% 80%,#b6d4d522,transparent 39%),linear-gradient(172deg,transparent 63%,#dcf6ee0a 78%,transparent 87%)
+}
+.cloudline{position:absolute;bottom:0;left:0;width:100%;height:34%;border-radius:0 0 15% 6% / 0 0 71% 29%;overflow:hidden;pointer-events:none;z-index:-1}
+#veil aside{position:relative;align-self:center;width:auto;margin:0;float:none}
+#veil aside:after{content:"";position:absolute;right:-1.45vw;top:1%;bottom:1%;width:1px;background:linear-gradient(transparent,#eed8a473,transparent)}
+#wood{height:53vh;filter:drop-shadow(0 .7vw 1.2vw #04141452)}
+#veil aside button{border-radius:2em;margin:.65vw 0 0;padding:.48em .79em;font-size:1.22vw}
+#veil aside button.on{box-shadow:inset 0 0 0 1px #ddc89265}
+#veil section{align-self:center;overflow:visible;padding:.6vw 0}
+#titleText{display:flex;align-items:center;gap:1vw;font-size:2.42vw;color:#f4dba4;margin:0 0 1.15vw;letter-spacing:.09em}
+#titleText:before{content:"";width:1.5vw;height:1.5vw;flex:none;border-radius:50%;background:linear-gradient(145deg,#ffedc8,#dcaf6166);box-shadow:0 0 1.5vw #f2cd766b}
+#bodyText{
+ height:auto;max-height:25vh;line-height:1.75;font-size:1.34vw;letter-spacing:.068em;color:#fcf6e8;
+ text-shadow:0 1px 4px #00191e88;padding-right:1vw;scrollbar-color:#ddc79777 transparent;scrollbar-width:thin
+}
+#bodyText::-webkit-scrollbar,#gallery::-webkit-scrollbar{width:4px}
+#bodyText::-webkit-scrollbar-thumb,#gallery::-webkit-scrollbar-thumb{background:#ddc79777;border-radius:10px}
+#keys:not(:empty){display:flex;align-items:center;gap:1.25vw;margin:1.32vw 0 .6vw}
+#keys:not(:empty):after{content:"";height:1px;flex:1;background:linear-gradient(90deg,#d6bb8266,transparent)}
+#keys button{margin:0;border-radius:50%;width:4.45vw;height:4.45vw;line-height:1;padding:0;font-size:2.65vw;border:1px solid #e9cd9470;background:#e5efd90a;color:#f9ecd1}
+#keys button.on,#keys button:hover{background:#eac27a26;box-shadow:0 0 1.25vw #f4d08726,inset 0 0 1vw #f7d79c1c;color:#ffdd97;border-color:#ebcc8a}
+#hint{font-size:1.07vw;letter-spacing:.07em;color:#e4d3ae}
+#compareBtn,#more,.twins button,#pair>button{border-radius:2em}
+#compareBtn,#more{font-size:1.03vw;letter-spacing:.05em;background:#e5d3a10d;border:1px solid #ddc89270;padding:.38em .72em;margin-left:.6vw}
+#gallery:not(:empty){margin-top:.38vw;gap:.78vw;max-height:26vh}
+#gallery img{border-radius:.77vw;width:6vw;height:6vw;outline:1px solid #f4dfb644;outline-offset:-1px}
+#veil .close{width:3.25vw;height:3.25vw;border-radius:50%;padding:0;line-height:1;right:2.05vw;top:1.85vw;border:1px solid #f4e4bd52;font:2vw Georgia;color:#f2ddb0}
+#zoom{background:#021015c9;backdrop-filter:blur(18px)}
+#zoom .twins img{border-radius:1.3vw}
+.twins button{background:#bdd4cd10}
+@media(prefers-reduced-motion:reduce){#veil article{animation:none}}

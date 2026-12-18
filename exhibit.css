@@ -1,0 +1,40 @@
+#veil article{background:radial-gradient(ellipse at 16% 12%,#60c2b03d,transparent 46%),linear-gradient(125deg,#164549bd,#01171ee0 64%,#093538be);border-color:#eed09999;box-shadow:inset 0 0 3vw #5de0c51a,0 2vw 7vw #000d}
+#veil article .ruyi,#pair .ruyi{position:absolute;pointer-events:none;width:14vw;opacity:.77}
+.ruyi.l{left:-2vw;top:1.6vw;transform:scaleX(-1)}
+.ruyi.r{right:-2vw;bottom:1vw}
+#veil article #keys:after{background:url(cloud.svg) center right/contain no-repeat;height:3vw;opacity:.76}
+#keys button{box-shadow:inset 0 0 0 3px #071f25,inset 0 0 0 4px #d8b87052}
+#keys button.on{background:#923b24;color:#ffedbc;border-color:#ffdc8e;box-shadow:inset 0 0 0 3px #903824,inset 0 0 0 4px #ffd988b8,0 0 1.4vw #ff9e422e}
+#veil #gallery img{border-radius:1.4vw .4vw;outline:2px solid #e7c282a6}
+#gallery img:hover{outline-color:#ffdf90;filter:sepia(.35)}
+#pair{position:relative}#zoom #pair .ruyi{height:auto}
+#pair .l{left:1vw;top:0}#pair .r{right:1vw;bottom:0}
+nav{gap:.52vw;align-items:center}nav button{font-size:1.12vw;letter-spacing:.08em}
+#mapBtn{color:#ffdc92;border-color:#cda363bb}nav .size{font:1.65vw Georgia;width:2.8vw;height:2.8vw;padding:0}
+#plan{position:absolute;inset:0 0 12%;background:radial-gradient(ellipse at 50% 60%,#06282ac9,#01090eeb);display:flex;align-items:center;flex-direction:column;overflow:hidden}
+.overview nav button:not(#mapBtn):not(#musicBtn):not(#camBtn){display:none}
+#plan h1{font:2.5vw SimLi;letter-spacing:.28em;color:#ffe0a0;margin:2vh 0 .6vh}
+#plan h1:before,#plan h1:after{content:'';display:inline-block;background:url(cloud.svg) center/contain no-repeat;width:9vw;height:2.4vw;margin:0 2vw;vertical-align:middle}
+#plan h1:after{transform:scaleX(-1)}
+#grid{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;width:91vw;height:63vh;margin:2vh 0;gap:1.2vw;transition:transform .83s cubic-bezier(.22,.74,.26,1)}
+#grid>div{display:flex;align-items:center;justify-content:space-evenly;border:1px solid #d8be784d;border-radius:4vw .8vw;background:linear-gradient(140deg,#34838145,#030f18cc)}
+#grid strong{writing-mode:vertical-rl;font:1.65vw SimLi;letter-spacing:.24em;color:#ffda9c;border:1px solid #e9b87c55;border-radius:2em;padding:1vw .37vw;background:#852f23b0}
+#grid button{padding:.35vw;border-radius:.7vw;display:grid;justify-items:center;gap:1vh;transition:opacity .3s}
+#grid img{width:5vw;height:20vh;object-fit:contain}
+#grid img.ivory{filter:brightness(0) invert(1) sepia(.25)}
+#grid span{font:1.08vw Georgia;letter-spacing:.09em;color:#efce91}
+#grid button:hover,#grid .picked{box-shadow:0 0 2vw #4defd62b;background:#4defd61b}
+#grid:has(.picked) button:not(.picked){opacity:.1}
+#grid.unknown{grid-template-columns:repeat(12,1fr)}
+#plan footer{display:flex;align-items:center;justify-content:center;gap:2vw;z-index:1;font-size:1.2vw}
+#plan footer button{border:1px solid #caaf715c;border-radius:2em;color:#edcb85}
+#mapCaption{min-width:26vw;text-align:center}
+#plan{isolation:isolate;backdrop-filter:blur(7px)}
+#veil{z-index:3}#zoom{z-index:4}
+#grid:has(.picked) strong{opacity:0}
+#grid strong{transition:opacity .35s}
+#grid:has(.picked)>div{background:none;border-color:transparent}
+#plan:has(.picked) footer,#plan:has(.picked) h1,#plan:has(.picked) small{opacity:0;pointer-events:none}
+#plan footer,#plan h1,#plan small{transition:opacity .2s}
+#pair .ruyi{opacity:.85}
+#plan #grid button img,#plan #grid button span{pointer-events:none}
