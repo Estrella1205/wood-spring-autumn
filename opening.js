@@ -1,4 +1,4 @@
-// All thumbnails and tracing stencils use the generated samples.
+// All thumbnails and tracing stencils use the supplied photographs.
 const glyphCache=new Map()
 function glyph(src,size){
  let key=src+'@'+size
@@ -20,7 +20,7 @@ function glyph(src,size){
    q.clearRect(0,0,size,size);q.putImageData(d,(size-w)>>1,(size-h)>>1);resolve(s)
   }
   im.onerror=()=>resolve(null)
-  im.src=src
+  im.src='data:image/webp;base64,'+glyphFiles[src]
  })
  if(size>80){
   const large=[...glyphCache.keys()].filter(k=>k.endsWith('@'+size))

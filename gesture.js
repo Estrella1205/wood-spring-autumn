@@ -34,12 +34,19 @@ function drawHand(pts,u,v,closed){
 let stream,tracker,busy=false,pinched=false,airX=0,airY=0,airEl,tracked=0
 const tip=s=>{notice.hidden=!s;notice.textContent=s}
 function loadLocal(name){
- return new Promise((resolve,reject)=>{let e=document.createElement('script');e.src='node_modules/@mediapipe/hands/'+name;e.onload=resolve;e.onerror=reject;document.head.append(e)})
+ return new Promise((resolve,reject)=>{let e=document.createElement('script');e.src='hands/'+name;e.onload=resolve;e.onerror=reject;document.head.append(e)})
 }
 async function initHands(){
  if(tracker)return
- await loadLocal('hands.js')
- let h=new Hands({locateFile:f=>new URL('node_modules/@mediapipe/hands/'+f,location.href).href})
+ await loadLocal('hands.js');await loadLocal('local.js')
+ let paths={}
+ for(const [file,b64] of Object.entries(models)){
+  let data=atob(b64),arr=new Uint8Array(data.length)
+  for(let i=0;i<arr.length;i++)arr[i]=data.charCodeAt(i)
+  paths[file]=URL.createObjectURL(new Blob([arr],{type:file.endsWith('.js')?'text/javascript':file.endsWith('.wasm')?'application/wasm':'application/octet-stream'}))
+ }
+ window.models=null
+ let h=new Hands({locateFile:f=>paths[f]||new URL('hands/'+f,location.href).href})
  h.setOptions({maxNumHands:1,modelComplexity:0,minDetectionConfidence:.67,minTrackingConfidence:.62})
  h.onResults(res=>{if(stream)hand(res.multiHandLandmarks?.[0])})
  await h.initialize();tracker=h
@@ -96,10 +103,9 @@ async function camera(){
    await tracker.send({image:video});await new Promise(r=>setTimeout(r,25))
   }
  }catch(e){
-  console.warn(e);stopCam();tip('请按 README 安装手势依赖，使用本地服务并允许摄像头。仍可触摸或拖动。')
+  console.warn(e);stopCam();tip('手势未启动，请用 Chrome 打开本地展屏并允许摄像头。仍可触摸或拖动。')
   setTimeout(()=>{if(!stream)tip('')},6000)
  }finally{busy=false}
 }
 window.addEventListener('pagehide',stopCam)
-
 

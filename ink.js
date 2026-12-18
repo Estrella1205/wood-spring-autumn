@@ -59,7 +59,7 @@ function slip(a){
   }
   a.tile=s
  }
- im.src=a.ink?a.ink:a.wood||a.photo
+ im.src=a.ink?'data:image/webp;base64,'+sources[a.ink]:a.wood||a.photo
 }
 function noise(i,s){
  let x=Math.sin(i*119.39+s*31.67)*8321.21
@@ -112,9 +112,9 @@ function frame(now){
  renderSea(dt)
  text(ctx,'木 上 春 秋',169,69,45,'#f5e6c5')
  ctx.fillStyle='#a23a29';ctx.fillRect(308,43,32,54);text(ctx,'漢',324,58,21,'#ffeac6');text(ctx,'隸',324,82,21,'#ffeac6')
- text(ctx,'四 季 短 句  ·  模 拟 字 样',193,119,18,'#d9c6a0','KaiTi')
+ text(ctx,'定 陶 王 陵  ·  黄 肠 木 题 记',193,119,18,'#d9c6a0','KaiTi')
  text(ctx,focusNode.a.era+'   /   '+String(focusNode.i+1).padStart(2,'0')+'   —   '+list.length,1425,72,23,'#edd9b0','KaiTi')
- text(ctx,'四向旋转　 ·　 加减缩放　 ·　 长按观墨　 ·　 轻触看示例',800,773,21,'#efdfc1','KaiTi')
+ text(ctx,'四向旋转　 ·　 加减缩放　 ·　 长按观墨　 ·　 轻触看原迹',800,773,21,'#efdfc1','KaiTi')
 }
 window.addEventListener('load',()=>requestAnimationFrame(frame))
 function press(x,y,id,air=false){
@@ -145,7 +145,7 @@ c.onpointermove=e=>glide(e.clientX*1600/innerWidth,e.clientY*900/innerHeight,e.p
 c.onpointerup=e=>release(e.pointerId)
 c.onpointercancel=()=>down=null
 function step(d){active=t;target=cloud[((target||focusNode).i+d+list.length)%list.length];speed=pitchSpeed=0}
-function toggle(){list=list===rich?archive:rich;mode.textContent=list===rich?'全部木片':'精选示例';resetSea();active=t}
+function toggle(){list=list===rich?archive:rich;mode.textContent=list===rich?'全部木片':'精选原迹';resetSea();active=t}
 function pause(){auto=!auto;play.textContent=auto?'暂停流转':'自动流转';speed=pitchSpeed=0}
 function dismiss(){resetPlan();veil.hidden=zoom.hidden=true;active=t}
 function enlarge(src,filter=''){big.style.filter=filter;big.hidden=false;pair.hidden=true;big.src=src;zoom.hidden=false}

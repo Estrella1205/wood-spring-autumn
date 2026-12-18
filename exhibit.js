@@ -24,7 +24,7 @@ function populate(page){
  function strip(a){
   const b=document.createElement('button'),img=new Image(),label=document.createElement('span')
   img.src=a.ink||a.wood||a.photo
-  if(a.ink)img.className='ivory'
+  if(a.ink&&!['1707','4242','2492','6332'].includes(a.id))img.className='ivory'
   label.textContent=a.id;b.append(img,label)
   b.onpointerenter=()=>mapCaption.textContent=a.id+'　'+a.era+'　'+(a.pos||'方位未标注')
   b.onfocus=b.onpointerenter;b.onclick=()=>fly(b,a)
@@ -83,5 +83,4 @@ function pulse(){
  }
  return Math.min(1,v)
 }
-
 

@@ -1,0 +1,8 @@
+*.toe binary
+*.webp binary
+*.wav binary
+*.cmd text eol=crlf
+masks.js -diff
+glyphs.js -diff
+paintings.js -diff
+hands/local.js -diff

@@ -1,4 +1,4 @@
-<!DOCTYPE html><meta charset=utf-8><title>木上春秋 · 四季习字示例</title>
+<!DOCTYPE html><meta charset=utf-8><title>木上春秋 · 定陶王陵黄肠木题记</title>
 <style>
 *{box-sizing:border-box;touch-action:none;user-select:none}body{margin:0;background:#07181d;color:#eee7d3;font:1.35vw SimSun;overflow:hidden}canvas{width:100vw;height:100vh;display:block}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:.6em 1em;letter-spacing:.15em}button:hover,button.on{color:#ffda91;background:#edce8d16}nav{position:absolute;bottom:4%;width:100%;display:flex;justify-content:center;align-items:center;gap:1vw;font-size:1.17vw}nav button{border:1px solid #c0ad7959;border-radius:2em}#veil,#zoom{position:fixed;inset:0;background:#020c12bf;display:grid;place-items:center;backdrop-filter:blur(9px)}[hidden]{display:none!important}article{width:72vw;position:relative;background:linear-gradient(125deg,#173738,#081b20);border:1px solid #a79467;padding:3vw;box-shadow:0 0 5vw #0008}h2{font:2.3vw SimLi;color:#eed19a;margin:0 0 1.4vw;letter-spacing:.16em}aside{float:left;width:24vw;margin-right:3vw;text-align:center}aside img{width:100%;height:57vh;object-fit:contain;cursor:zoom-in}p{line-height:1.75;white-space:pre-line;margin:0;height:26vh;overflow:auto;touch-action:pan-y}small{color:#c6b78d;letter-spacing:.14em}section{overflow:hidden}.close{position:absolute;right:.4vw;top:.3vw;font-size:2vw}#keys button{font:3vw SimLi;border:1px solid #ac946d;padding:.15em .36em;margin:.35em .45em .35em 0}#gallery{display:flex;flex-wrap:wrap;gap:.6vw;max-height:27vh;overflow:auto;touch-action:pan-y}#gallery img{width:6.15vw;height:6.15vw;object-fit:contain;background:#ede7d8;cursor:zoom-in;touch-action:pan-y}#zoom img{max-width:90vw;height:86vh;object-fit:contain}#zoom{background:#031115ef;cursor:zoom-out}
 #more{font-size:1vw;padding:0 .8em}#hint{display:inline-block;margin:.5vw 0}#keys button{margin:.2em .45em .2em 0}body.td nav button:last-child{display:none}body.td #gallery,body.td p{scrollbar-width:thin}
@@ -20,12 +20,12 @@
 <path d="M510 200Q746 172 830 143T1000 40"/><path d="M635 200Q780 156 849 141T1006 62"/>
 <path d="M0 102Q100 155 168 152T401 200"/>
 </g></svg>
-<img class="ruyi l" src="cloud.svg" alt=""><img class="ruyi r" src="cloud.svg" alt=""><button class=close aria-label="关闭详情" onclick="dismiss()">×</button><aside><img id=wood onclick="enlarge(this.src,this.style.filter)"><br><button>纸本</button><button>木片</button><button id=cut>墨迹</button></aside><script>
+<img class="ruyi l" src="cloud.svg" alt=""><img class="ruyi r" src="cloud.svg" alt=""><button class=close aria-label="关闭详情" onclick="dismiss()">×</button><aside><img id=wood onclick="enlarge(this.src,this.style.filter)"><br><button>原图</button><button>木片</button><button id=cut>墨迹</button></aside><script>
 const tabs=[...document.querySelectorAll('aside button')]
 function selectView(tab){
  wood.src=tab===cut?current.ink:tab===tabs[1]?current.wood:current.photo
  tabs.forEach(b=>{b.classList.toggle('on',b===tab);b.setAttribute('aria-pressed',String(b===tab))})
- wood.style.filter=tab===cut?'brightness(0) invert(1) sepia(.25)':''
+ wood.style.filter=tab===cut&&!['1707','4242','2492','6332'].includes(String(current.id))?'brightness(0) invert(1) sepia(.25)':''
 }
 tabs.forEach(b=>b.addEventListener('click',()=>selectView(b)))
 </script><section><h2 id=titleText></h2><p id=bodyText></p><div id=keys></div><small id=hint></small><button id=more hidden>下一页 ›</button><button id=compareBtn hidden onclick="compareForms()">同字对照</button><button id="startTrace" hidden onclick="traceStart()">临摹</button><div id=gallery></div></section></article></div>
@@ -34,7 +34,7 @@ tabs.forEach(b=>b.addEventListener('click',()=>selectView(b)))
 <div class="twins"><button onclick="advance(0)"><img id=formA><span id=numA></span></button>
 <button onclick="advance(1)"><img id=formB><span id=numB></span></button></div>
 <small>轻触任一字形切换写法</small>　<button onclick="zoom.hidden=true">返回字形 ×</button></div></div>
-<script src=data.js></script><svg id="handDot" viewBox="-53 -53 106 106" aria-hidden="true" hidden></svg><div id=notice hidden></div><script src=ink.js></script><script src=cues.js></script><script src=exhibit.js></script><script src=sea.js></script><script src=gesture.js></script>
+<script src=data.js></script><script src=masks.js></script><svg id="handDot" viewBox="-53 -53 106 106" aria-hidden="true" hidden></svg><div id=notice hidden></div><script src=ink.js></script><script src=cues.js></script><script src=exhibit.js></script><script src=sea.js></script><script src=gesture.js></script>
 
 
 <link rel="stylesheet" href="experience.css">
@@ -44,5 +44,5 @@ tabs.forEach(b=>b.addEventListener('click',()=>selectView(b)))
 <div id="studio" hidden><button class="home" onclick="leaveStudio()">返回字形</button>
 <div><h2 id="guide"></h2><div id="sheet"><canvas id="stencil" width="640" height="640"></canvas><canvas id="pad" width="640" height="640"></canvas></div>
 <div id="brushTip"></div><button onclick="traceStart(sample-1)">上一式</button><button onclick="clearPad()">重写</button><button id="finish" onclick="stampIt()">落印</button><button onclick="traceStart(sample+1)">下一式</button></div></div>
-<script src="opening.js"></script><script src="museum.js"></script><script src="landscape.js"></script><script src="seasons.js"></script><script src="couplets.js"></script><script src="trace.js"></script><script>replay();if(location.hash==='#sea')skipIntro()</script>
+<script src="glyphs.js"></script><script src="opening.js"></script><script src="paintings.js"></script><script src="museum.js"></script><script src="landscape.js"></script><script src="seasons.js"></script><script src="couplets.js"></script><script src="trace.js"></script><script>replay();if(location.hash==='#sea')skipIntro()</script>
 

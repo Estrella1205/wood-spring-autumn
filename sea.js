@@ -5,10 +5,10 @@ const lamp=surface(780,780),lg=lamp.getContext('2d')
 const mask=lg.createRadialGradient(390,390,20,390,390,390)
 mask.addColorStop(0,'#fff');mask.addColorStop(.48,'#fffffff0');mask.addColorStop(1,'#ffffff00')
 let pitchSpeed=0,cloud=[],back=[],focusNode,lx=800,ly=410,beat=0
-const song=new Audio()
+const song=new Audio('潮生.wav')
 song.loop=true;song.volume=.65
 async function musicSwitch(){
- if(song.paused){try{if(!song.src)song.src=makeSong();await song.play();musicBtn.textContent='静音'}catch{musicBtn.textContent='请再点播'}}else{song.pause();musicBtn.textContent='听曲'}
+ if(song.paused){try{await song.play();musicBtn.textContent='静音'}catch{musicBtn.textContent='请再点播'}}else{song.pause();musicBtn.textContent='听曲'}
 }
 function field(arr){
  return arr.map((a,i)=>{
@@ -192,21 +192,3 @@ function renderSea(dt){
 
 
 
-// Render a short pentatonic loop from the animation cues on first playback.
-function makeSong(){
- const rate=16000,n=rate*64,buf=new ArrayBuffer(44+n*2),v=new DataView(buf)
- function tag(at,s){for(let i=0;i<s.length;i++)v.setUint8(at+i,s.charCodeAt(i))}
- tag(0,'RIFF');tag(8,'WAVEfmt ');tag(36,'data')
- for(const [off,num] of [[4,n*2+36],[16,16],[24,rate],[28,rate*2],[40,n*2]])v.setUint32(off,num,true)
- for(const [off,num] of [[20,1],[22,1],[32,2],[34,16]])v.setUint16(off,num,true)
- const samples=new Float32Array(n)
- cues.forEach(([at,vol],i)=>{
-  const freq=220*2**([0,7,12,14,16,19,16,12,9,7,4,2][i%12]/12)
-  for(let j=0;j<rate*1.4;j++){
-   const t=j/rate,a=t*freq*Math.PI*2
-   samples[(Math.round(at*rate)+j)%n]+=vol*(Math.sin(a)+.3*Math.sin(2*a))*Math.exp(-4*t)*Math.min(1,t*120)
-  }
- })
- samples.forEach((x,i)=>v.setInt16(44+2*i,Math.tanh(x)*19000,true))
- return URL.createObjectURL(new Blob([buf],{type:'audio/wav'}))
-}
